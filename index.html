@@ -348,6 +348,12 @@
       padding: 0.5rem 0.9rem;
       border-radius: 999px;
     }
+  
+    /* Hide footer on lockscreen */
+    #app-footer {
+      display: none;
+    }
+
   </style>
 </head>
 <body>
@@ -557,6 +563,7 @@
       document.querySelectorAll('.step-screen').forEach(s => s.classList.remove('active'));
       document.getElementById(screens[idx].id).classList.add('active');
 
+      document.getElementById('app-footer').style.display = 'flex';
       document.getElementById('bottom-status-txt').innerText = screens[idx].name;
       if (idx === screens.length - 1) {
         document.getElementById('btn-next-step').style.display = 'none';
