@@ -38,20 +38,17 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #2a1829 0%, #140d17 58%, #0d0a0f 100%);
-      display: flex;
-      justify-content: center;
-      align-items: center;
+      background: var(--paper);
+      margin: 0;
+      padding: 0;
       min-height: 100vh;
       min-height: 100dvh;
-      padding: 0;
-      overflow-x: hidden;
+      overflow: hidden;
     }
 
-    /* Responsive App Container (full-screen mobile, balanced card on tablet/laptop) */
+    /* Full-Screen App Container (mobile, tablet, and laptop) */
     .app-shell {
-      width: 100%;
-      max-width: 100%;
+      width: 100vw;
       height: 100vh;
       height: 100dvh;
       background: var(--paper);
@@ -59,30 +56,8 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
-    }
-
-    /* Tablet & Laptop Frame */
-    @media (min-width: 601px) {
-      body {
-        padding: 1.5rem;
-      }
-
-      .app-shell {
-        width: min(92vw, 760px);
-        height: min(90vh, 760px);
-        max-height: 92vh;
-        border-radius: 28px;
-        box-shadow:
-          0 30px 80px rgba(0, 0, 0, 0.6),
-          0 0 0 1px rgba(255, 224, 232, 0.14);
-      }
-    }
-
-    @media (min-width: 1024px) {
-      .app-shell {
-        width: min(88vw, 840px);
-        height: min(88vh, 780px);
-      }
+      border-radius: 0;
+      box-shadow: none;
     }
 
     /* Steps / Screen Slider */
@@ -780,58 +755,64 @@
     /* Desktop / laptop sizing overrides (placed last so cascade wins) */
     @media (min-width: 768px) {
       .step-screen {
-        padding: 2.6rem clamp(2rem, 5vw, 4rem) 5.5rem;
+        padding: 2.8rem clamp(2rem, 6vw, 5rem) 5.5rem;
       }
 
       .lock-card {
-        padding: 3rem 2.5rem;
+        padding: 3.2rem 2.6rem;
+        max-width: 460px;
+      }
+
+      .letter-paper-preview {
+        max-width: 640px;
       }
 
       .letter-paper-preview p {
-        font-size: 0.96rem !important;
-        line-height: 1.75 !important;
+        font-size: 1rem !important;
+        line-height: 1.78 !important;
       }
 
       .scratch-container {
-        width: 420px;
+        width: min(460px, 85vw);
       }
 
       .cake-container {
-        width: min(340px, 46vh);
-        height: min(340px, 46vh);
+        width: min(380px, 50vh);
+        height: min(380px, 50vh);
       }
 
       .cake-piped-text {
-        width: 162px;
+        width: 180px;
       }
 
       .cake-piped-text .piped-top {
-        font-size: 1.56rem;
+        font-size: 1.72rem;
       }
 
       .cake-piped-text .piped-name {
-        font-size: 2.25rem;
+        font-size: 2.5rem;
       }
 
       .coupon-badge-grid {
-        max-width: 560px;
+        max-width: 640px;
       }
 
       .coupon-chip {
-        font-size: 0.82rem;
-        padding: 0.62rem 1.15rem;
+        font-size: 0.85rem;
+        padding: 0.65rem 1.25rem;
       }
 
       #gift-revealed-section {
-        max-width: 560px;
+        max-width: 640px;
         margin: 0 auto;
       }
 
       .music-toggle-btn {
-        top: 18px;
-        right: 18px;
-        width: 42px;
-        height: 42px;
+        top: 20px;
+        right: 22px;
+        width: 44px;
+        height: 44px;
+        font-size: 1.1rem;
       }
     }
   </style>
