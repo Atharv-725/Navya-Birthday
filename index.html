@@ -64,23 +64,30 @@
     .step-screen {
       position: absolute;
       inset: 0;
-      padding: 2.2rem 1.4rem 5.2rem;
+      padding: clamp(1.1rem, 3vh, 2.4rem) clamp(1rem, 4vw, 3.2rem) calc(4.8rem + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: safe center;
+      justify-content: center;
       text-align: center;
       opacity: 0;
       pointer-events: none;
       transform: translateX(40px);
       transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
       overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    @media (max-height: 640px) {
+      .step-screen:not(#screen-lock) {
+        justify-content: flex-start;
+      }
     }
 
     /* Let the letter scroll comfortably from top when opened */
     #screen-letter {
       justify-content: flex-start;
-      padding-top: 2.6rem;
+      padding-top: clamp(1.5rem, 4vh, 2.6rem);
     }
 
     .step-screen.active {
@@ -137,7 +144,7 @@
       bottom: 0;
       left: 0;
       right: 0;
-      padding: 0.85rem clamp(1.2rem, 4vw, 2.4rem);
+      padding: 0.75rem clamp(1rem, 4vw, 2.5rem) calc(0.75rem + env(safe-area-inset-bottom));
       background: rgba(253, 250, 245, 0.96);
       backdrop-filter: blur(8px);
       border-top: 1px solid #ebdccc;
@@ -171,13 +178,14 @@
        STEP 0: PASSKEY LOCKSCREEN
     ------------------------------------------------------------- */
     #screen-lock {
-      background: #231b26;
+      background: radial-gradient(circle at 50% 35%, #342138 0%, #1d1522 70%, #140f18 100%);
       color: #fff;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
+      padding: 1.5rem;
       z-index: 100;
     }
 
@@ -213,13 +221,24 @@
       width: 220px;
       height: 140px;
       background: #e2c09c;
-      margin: 1.5rem auto;
+      margin: 1rem auto;
       border-radius: 8px;
       position: relative;
       cursor: pointer;
       box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
       display: grid;
       place-items: center;
+      flex-shrink: 0;
+      transition: transform 0.35s ease, margin 0.35s ease;
+    }
+
+    .envelope-box.opened {
+      transform: scale(0.76);
+      margin: 0 auto -0.6rem;
+    }
+
+    .envelope-box.opened + p {
+      display: none;
     }
 
     .envelope-flap {
@@ -270,9 +289,9 @@
     ------------------------------------------------------------- */
     .scratch-container {
       position: relative;
-      width: min(380px, calc(100vw - 3rem));
+      width: min(440px, calc(100vw - 2.5rem), 68vh);
       aspect-ratio: 7 / 4;
-      margin: 1.5rem auto;
+      margin: clamp(0.8rem, 2.5vh, 1.5rem) auto;
       border-radius: 18px;
       overflow: hidden;
       box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
@@ -308,14 +327,16 @@
     ------------------------------------------------------------- */
     .cake-container {
       position: relative;
-      width: min(296px, calc(100vw - 3rem));
-      height: min(296px, calc(100vw - 3rem));
-      margin: 0.6rem auto 1rem;
+      width: min(360px, calc(100vw - 2.5rem), 46vh);
+      height: min(360px, calc(100vw - 2.5rem), 46vh);
+      margin: clamp(0.3rem, 1.5vh, 0.8rem) auto clamp(0.4rem, 1.5vh, 0.9rem);
       display: flex;
       justify-content: center;
       align-items: center;
       touch-action: none;
       user-select: none;
+      container-type: inline-size;
+      flex-shrink: 0;
     }
 
     .cake-photo-wrap {
@@ -394,8 +415,8 @@
       position: absolute;
       left: 50%;
       top: 32%;
-      width: 175px;
-      height: 175px;
+      width: 60cqw;
+      height: 60cqw;
       transform: translate(-50%, -50%);
       border-radius: 50%;
       background: radial-gradient(
@@ -427,7 +448,7 @@
       left: 50%;
       top: 56%;
       transform: translate(-50%, -50%) rotate(-3deg);
-      width: 138px;
+      width: 48cqw;
       text-align: center;
       pointer-events: none;
       z-index: 6;
@@ -437,7 +458,7 @@
     .cake-piped-text .piped-top {
       font-family: 'Caveat', cursive;
       font-weight: 700;
-      font-size: 1.38rem;
+      font-size: clamp(1rem, 7.6cqw, 2rem);
       line-height: 0.92;
       color: #8d1a3d;
       text-shadow:
@@ -450,7 +471,7 @@
     .cake-piped-text .piped-name {
       font-family: 'Caveat', cursive;
       font-weight: 700;
-      font-size: 2rem;
+      font-size: clamp(1.5rem, 11.2cqw, 2.8rem);
       line-height: 0.92;
       color: #7a1434;
       text-shadow:
@@ -465,8 +486,8 @@
       left: 50%;
       top: 31%;
       transform: translate(-50%, -50%);
-      width: 44px;
-      height: 66px;
+      width: 15cqw;
+      height: 23cqw;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -477,8 +498,8 @@
     }
 
     .candle-stick {
-      width: 11px;
-      height: 30px;
+      width: 3.8cqw;
+      height: 10.5cqw;
       border-radius: 3px 3px 5px 5px;
       background:
         repeating-linear-gradient(
@@ -551,9 +572,9 @@
 
     .candle-flame-real {
       position: relative;
-      width: 14px;
-      height: 24px;
-      margin-bottom: -3px;
+      width: 4.9cqw;
+      height: 8.3cqw;
+      margin-bottom: -1cqw;
       border-radius: 50% 50% 45% 45% / 65% 65% 35% 35%;
       background: radial-gradient(
         ellipse at 50% 78%,
@@ -754,47 +775,22 @@
 
     /* Desktop / laptop sizing overrides (placed last so cascade wins) */
     @media (min-width: 768px) {
-      .step-screen {
-        padding: 2.8rem clamp(2rem, 6vw, 5rem) 5.5rem;
-      }
-
       .lock-card {
         padding: 3.2rem 2.6rem;
         max-width: 460px;
       }
 
       .letter-paper-preview {
-        max-width: 640px;
+        max-width: 620px;
       }
 
       .letter-paper-preview p {
-        font-size: 1rem !important;
-        line-height: 1.78 !important;
-      }
-
-      .scratch-container {
-        width: min(460px, 85vw);
-      }
-
-      .cake-container {
-        width: min(380px, 50vh);
-        height: min(380px, 50vh);
-      }
-
-      .cake-piped-text {
-        width: 180px;
-      }
-
-      .cake-piped-text .piped-top {
-        font-size: 1.72rem;
-      }
-
-      .cake-piped-text .piped-name {
-        font-size: 2.5rem;
+        font-size: 0.96rem !important;
+        line-height: 1.72 !important;
       }
 
       .coupon-badge-grid {
-        max-width: 640px;
+        max-width: 620px;
       }
 
       .coupon-chip {
@@ -803,7 +799,7 @@
       }
 
       #gift-revealed-section {
-        max-width: 640px;
+        max-width: 620px;
         margin: 0 auto;
       }
 
@@ -975,8 +971,8 @@
       <div class="sub-head">A Little Surprise For You</div>
       <h2 class="main-title">It Was Always Yours</h2>
 
-      <div style="text-align: center; margin: 1.5rem 0;">
-        <div style="font-size: 4rem; cursor: pointer;" id="gift-box-icon">🎁</div>
+      <div style="text-align: center; margin: clamp(0.6rem, 2vh, 1.3rem) 0;">
+        <div style="font-size: clamp(3.2rem, 9vh, 4.8rem); cursor: pointer;" id="gift-box-icon">🎁</div>
         <p style="font-size: 0.75rem; color: #999;">Tap the box to accept your gifts</p>
       </div>
 
